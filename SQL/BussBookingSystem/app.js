@@ -47,6 +47,28 @@ app.post('/users', async (req, res) => {
         });
     }
 });
+app.get('/users', async (req, res) => {
+    try {
+        const sql = 'SELECT * FROM Users';
+
+        const [users] = await db.query(sql);
+
+        console.log('Users retrieved successfully');
+
+        res.status(200).json({
+            success: true,
+            data: users
+        });
+
+    } catch (error) {
+        console.error('Error fetching users:', error.message);
+
+        res.status(500).json({
+            success: false,
+            message: 'Internal server error'
+        });
+    }
+});
 app.put('/users/:id', async (req, res) => {
     try {
         const { id } = req.params;
