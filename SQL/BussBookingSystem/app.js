@@ -1,9 +1,9 @@
 
 const express = require('express');
 const app = express();
-// const db = require('./config/db');
-const userRoutes = require('./routes/userRoutes');
 const PORT = 3002;
+const userRoutes = require('./routes/userRoutes');
+const busRoutes = require('./routes/busRoutes');
 
 // Middleware
 app.use(express.json());
@@ -14,6 +14,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/users',userRoutes);
+app.use('/buses', busRoutes);
 // // Insert a new user
 // app.post('/users', async (req, res) => {
 //     try {
