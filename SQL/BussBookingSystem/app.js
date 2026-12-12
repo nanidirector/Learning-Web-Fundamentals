@@ -1,9 +1,45 @@
-
 const express = require('express');
-const app = express();
-const PORT = 3002;
+
+const { sequelize } = require('./models');
+
 const userRoutes = require('./routes/userRoutes');
 const busRoutes = require('./routes/busRoutes');
+
+const app = express();
+const PORT = process.env.PORT || 3002;
+
+// Middleware
+app.use(express.json());
+
+// Home route
+app.get('/', (req, res) => {
+    res.send('Bus Booking System API is running');
+});
+
+// User routes
+app.use('/users', userRoutes);
+
+// Bus routes
+app.use('/buses', busRoutes);
+
+// Start server
+const startServer = async () => {
+    try {
+        await sequelize.authenticate();
+
+        console.log('Sequelize connected successfully!');
+
+        app.listen(PORT, () => {
+            console.log(`Server is running on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error('Database connection failed:', error);
+        process.exit(1);
+    }
+};
+
+startServer();
 
 // Middleware
 app.use(express.json());
@@ -149,7 +185,4 @@ app.use('/buses', busRoutes);
 //         console.error('MySQL connection failed:', err.message);
 //     });
 
-// // Start server
- app.listen(PORT, () => {
-     console.log(`Server is running on ${PORT}`);
- });
+

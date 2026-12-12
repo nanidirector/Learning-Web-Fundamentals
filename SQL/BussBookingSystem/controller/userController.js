@@ -1,4 +1,3 @@
-
 const userService = require('../Services/userService');
 
 // GET /users
@@ -6,13 +5,15 @@ const getAllUsers = async (req, res) => {
     try {
         const users = await userService.getAllUsers();
 
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             data: users
         });
+
     } catch (error) {
-        console.error('Error fetching users:', error.message);
-        res.status(500).json({
+        console.error('Error fetching users:', error);
+
+        return res.status(500).json({
             success: false,
             message: 'Internal server error'
         });
@@ -31,18 +32,18 @@ const createUser = async (req, res) => {
             });
         }
 
-        const userId = await userService.createUser(name, email);
+        const user = await userService.createUser(name, email);
 
-        console.log('User created:', userId);
-
-        res.status(201).json({
+        return res.status(201).json({
             success: true,
             message: 'User created successfully',
-            userId
+            data: user
         });
+
     } catch (error) {
-        console.error('Error creating user:', error.message);
-        res.status(500).json({
+        console.error('Error creating user:', error);
+
+        return res.status(500).json({
             success: false,
             message: 'Internal server error'
         });
@@ -62,7 +63,11 @@ const updateUser = async (req, res) => {
             });
         }
 
-        const affectedRows = await userService.updateUser(id, name, email);
+        const affectedRows = await userService.updateUser(
+            id,
+            name,
+            email
+        );
 
         if (affectedRows === 0) {
             return res.status(404).json({
@@ -71,15 +76,15 @@ const updateUser = async (req, res) => {
             });
         }
 
-        console.log('User updated:', id);
-
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             message: 'User updated successfully'
         });
+
     } catch (error) {
-        console.error('Error updating user:', error.message);
-        res.status(500).json({
+        console.error('Error updating user:', error);
+
+        return res.status(500).json({
             success: false,
             message: 'Internal server error'
         });
@@ -100,15 +105,15 @@ const deleteUser = async (req, res) => {
             });
         }
 
-        console.log('User deleted:', id);
-
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             message: 'User deleted successfully'
         });
+
     } catch (error) {
-        console.error('Error deleting user:', error.message);
-        res.status(500).json({
+        console.error('Error deleting user:', error);
+
+        return res.status(500).json({
             success: false,
             message: 'Internal server error'
         });

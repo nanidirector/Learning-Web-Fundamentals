@@ -1,26 +1,23 @@
-const db = require('../config/db');
 
-// Create a new bus
-const createBus = async (busNumber, totalSeats, availableSeats) => {
-    const sql = `
-        INSERT INTO Buses (busNumber, totalSeats, availableSeats)
-        VALUES (?, ?, ?)
-    `;
+const { Bus } = require('../models');
+const { Op } = require('sequelize');
 
-    const [result] = await db.query(sql, [
-        busNumber,
-        totalSeats,
-        availableSeats
-    ]);
-
-    return result.insertId;
+// Create a bus
+const createBus = async (busData) => {
+    const bus = await Bus.create(busData);
+    return bus;
 };
 
-// Get buses with more than the specified available seats
+// Get buses with available seats greater than the given number
 const getAvailableBuses = async (seats) => {
-    const sql = 'SELECT * FROM Buses WHERE availableSeats > ?';
-
-    const [buses] = await db.query(sql, [seats]);
+    const buses = await Bus.findAll({
+        where: {
+            availableSeats: {
+                [Op.gt]: seats
+            }
+        },
+        raw: true
+    });
 
     return buses;
 };

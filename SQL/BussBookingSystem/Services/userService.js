@@ -1,34 +1,42 @@
-
-const db = require('../config/db');
+const { User } = require('../models');
 
 // Get all users
 const getAllUsers = async () => {
-    const [users] = await db.query('SELECT * FROM Users');
-    return users;
+    return await User.findAll({
+        raw: true
+    });
 };
 
-// Create user
+// Create a user
 const createUser = async (name, email) => {
-    const sql = 'INSERT INTO Users (name, email) VALUES (?, ?)';
-    const [result] = await db.query(sql, [name, email]);
+    const user = await User.create({
+        name,
+        email
+    });
 
-    return result.insertId;
+    return user;
 };
 
-// Update user
+// Update a user
 const updateUser = async (id, name, email) => {
-    const sql = 'UPDATE Users SET name = ?, email = ? WHERE id = ?';
-    const [result] = await db.query(sql, [name, email, id]);
+    const [affectedRows] = await User.update(
+        {
+            name,
+            email
+        },
+        {
+            where: { id }
+        }
+    );
 
-    return result.affectedRows;
+    return affectedRows;
 };
 
-// Delete user
+// Delete a user
 const deleteUser = async (id) => {
-    const sql = 'DELETE FROM Users WHERE id = ?';
-    const [result] = await db.query(sql, [id]);
-
-    return result.affectedRows;
+    return await User.destroy({
+        where: { id }
+    });
 };
 
 module.exports = {
