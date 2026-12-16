@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BlogSpace</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>BlogSpace</h1>
+        <p>Create blogs and share your thoughts.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+
+            <h2>Create a Blog</h2>
+
+            <form id="blogForm">
+
+                <label for="title">Blog Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    maxlength="255"
+                    placeholder="Enter blog title"
+                    required
+                >
+
+                <label for="author">Author</label>
+                <input
+                    type="text"
+                    id="author"
+                    maxlength="100"
+                    placeholder="Enter author name"
+                    required
+                >
+
+                <label for="content">Content</label>
+                <textarea
+                    id="content"
+                    rows="6"
+                    maxlength="10000"
+                    placeholder="Write your blog..."
+                    required
+                ></textarea>
+
+                <button type="submit">Create Blog</button>
+
+            </form>
+
+        </section>
+
+        <p id="message" role="status"></p>
+
+        <section class="card">
+
+            <h2>All Blogs</h2>
+
+            <div id="blogList"></div>
+
+        </section>
+
+        <section class="card" id="blogDetails" hidden>
+
+            <button type="button" id="closeBlog">
+                Close Blog
+            </button>
+
+            <h2 id="detailTitle"></h2>
+
+            <p id="detailAuthor"></p>
+
+            <p id="detailContent"></p>
+
+            <hr>
+
+            <h3>Comments</h3>
+
+            <form id="commentForm">
+
+                <textarea
+                    id="commentInput"
+                    rows="3"
+                    maxlength="1000"
+                    placeholder="Write a comment..."
+                    aria-label="Comment"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Add Comment
+                </button>
+
+            </form>
+
+            <div id="commentList"></div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
